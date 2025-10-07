@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Route Finder - Quick Path</title>
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+<body class="dark-theme">
+
+  <header>
+    <nav>
+      <h1>Quick Path Demo</h1>
+      <ul>
+        <li><a href="index.html">Back to Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="demo-container">
+    <section class="input-section">
+      <h2>Find the Shortest Route</h2>
+      <form method="POST" action="/map">
+        <input type="text" name="source" placeholder="Enter Source Location" required>
+        <input type="text" name="destination" placeholder="Enter Destination Location" required>
+        <button type="submit">Find Path</button>
+      </form>
+    </section>
+
+    <section class="chatbot-section">
+      <h2>Quick Assistant</h2>
+      <div id="chatbox" class="chatbox">
+        <!-- Messages will be dynamically appended here -->
+      </div>
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Ask me anything...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function sendMessage() {
+      const userInput = document.getElementById("userInput").value;
+      if (!userInput) return;
+
+      const chatbox = document.getElementById("chatbox");
+      chatbox.innerHTML += `<div class='user-msg'>You: ${userInput}</div>`;
+
+      fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userInput })
+      })
+      .then(res => res.json())
+      .then(data => {
+        chatbox.innerHTML += `<div class='bot-msg'>Bot: ${data.reply}</div>`;
+        document.getElementById("userInput").value = "";
+        chatbox.scrollTop = chatbox.scrollHeight;
+      });
+    }
+  </script>
+
+</body>
+</html>

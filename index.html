@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quick Path - Route Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            margin-bottom: 10px;
+        }
+        form {
+            margin: 20px auto;
+            max-width: 400px;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .nav-links a {
+            color: #00ffff;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+        .chatbox {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Quick Path 🚀</h1>
+    <p>Find the shortest route between two places in India.</p>
+
+    <form method="POST" action="/map">
+        <input type="text" name="source" placeholder="Enter Source Location" required><br>
+        <input type="text" name="destination" placeholder="Enter Destination Location" required><br>
+        <button type="submit">Find Shortest Path</button>
+    </form>
+
+    <div class="nav-links">
+        <a href="/combined">🗺️ Combined Routes</a> |
+        <a href="/alternative">🔀 Alternative Routes</a> |
+        <a href="/shortest">📍 Last Shortest Route</a>
+    </div>
+
+    <div class="chatbox">
+        <h3>Chatbot 🤖</h3>
+        <input type="text" id="chatInput" placeholder="Ask something..." onkeydown="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()">Send</button>
+        <p id="chatResponse"></p>
+    </div>
+
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById("chatInput");
+            const responseP = document.getElementById("chatResponse");
+            const message = input.value;
+
+            const res = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message })
+            });
+
+            const data = await res.json();
+            responseP.innerText = data.reply;
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
